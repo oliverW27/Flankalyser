@@ -12,6 +12,9 @@ logger = logging.getLogger(__name__)
 
 BASES = "ACGT"
 
+# Okabe-Ito colour-blind-safe palette: green, blue, orange, vermillion (also used by logo.py)
+BASE_COLOURS = {"A": "#009E73", "C": "#0072B2", "G": "#E69F00", "T": "#D55E00"}
+
 
 def _count_side(seqs, flank_len, side):
     """Per-position A/C/G/T counts for one flank. Ns are skipped silently."""
@@ -101,7 +104,7 @@ def graph_nucl_dist(
     """Generate nucleotide frequency plot with significance indicators and flank counts."""
     stats_ast = get_stats_ast(l_stats, r_stats, 2*flank_len)
     x = list(range(-flank_len, flank_len + 1))
-    colours = {"A": "green", "C": "blue", "G": "orange", "T": "red"}
+    colours = BASE_COLOURS
 
     plt.figure(figsize=(24, 14))
 
@@ -118,9 +121,9 @@ def graph_nucl_dist(
     if gc_content is not None:
         gc_half = gc_content / 2
         at_half = (1 - gc_content) / 2
-        plt.axhline(y=gc_half, color='orange', linestyle='--', linewidth=3,
+        plt.axhline(y=gc_half, color=BASE_COLOURS['G'], linestyle='--', linewidth=3,
                     label=f'Expected G/C ({gc_half:.1%})')
-        plt.axhline(y=at_half, color='green', linestyle=':', linewidth=3,
+        plt.axhline(y=at_half, color=BASE_COLOURS['A'], linestyle=':', linewidth=3,
                     label=f'Expected A/T ({at_half:.1%})')
     else:
         plt.axhline(y=0.25, color='gray', linestyle=':', linewidth=3,
