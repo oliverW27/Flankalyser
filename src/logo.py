@@ -9,6 +9,8 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import logomaker
 
+from src.nucl_dist import BASE_COLOURS
+
 logger = logging.getLogger(__name__)
 
 
@@ -41,7 +43,7 @@ def generate_sequence_logo(left_counts, right_counts, output_dir, mge_name):
         freqs = counts.div(counts.sum(axis=1), axis=0)
 
         fig, ax = plt.subplots(figsize=(10, 3))
-        logomaker.Logo(freqs, ax=ax, shade_below=.5, fade_below=.5)
+        logomaker.Logo(freqs, ax=ax, color_scheme=BASE_COLOURS, shade_below=.5, fade_below=.5)
         ax.set_title(f"{side.capitalize()} Flank Sequence Logo")
         ax.set_xlabel(f"Position relative to {mge_name} insertion site")
         ax.set_ylabel("Frequency")

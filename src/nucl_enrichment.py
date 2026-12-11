@@ -63,10 +63,14 @@ def analyse_dinucleotide_enrichment_weighted(left_seqs, right_seqs, output_dir, 
 
     # One figure, left flank and right flank side by side, sharing a colour scale.
     vmax = max(dfs['left'].abs().values.max(), dfs['right'].abs().values.max())
-    fig, axes = plt.subplots(1, 2, figsize=(11, 5))
-    for ax, flank in zip(axes, ('left', 'right')):
+    # The colour bar gets its own narrow column, so it doesn't steal width from
+    # the right heatmap and both heatmaps come out the same size.
+    fig, (ax_l, ax_r, cax) = plt.subplots(
+        1, 3, figsize=(11.5, 5), gridspec_kw={"width_ratios": [1, 1, 0.05]})
+    for ax, flank in ((ax_l, 'left'), (ax_r, 'right')):
         sns.heatmap(dfs[flank], cmap='coolwarm', center=0, vmin=-vmax, vmax=vmax,
-                    annot=True, fmt=".2f", ax=ax, cbar=(flank == 'right'))
+                    annot=True, fmt=".2f", ax=ax, square=True,
+                    cbar=(flank == 'right'), cbar_ax=cax if flank == 'right' else None)
         ax.set_title(f"{flank.capitalize()} flank")
     fig.suptitle(f"{mge_name} dinucleotide enrichment "
                  f"(log2 inner/outer, {inner_bp}bp nearest vs. {inner_bp}bp farthest)")
